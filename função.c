@@ -36,3 +36,18 @@ void lista(tip v, tip v_char, tip v_int)
         }
     }
 }
+
+void limpa(tip &v)
+{
+    int novo = 0;
+    for(int i = 0; i < v.tam; i++)
+    {
+        if(v.dados[i].lixo == false) 
+        {
+            v.dados[novo] = v.dados[i];
+            novo_tamanho++;
+        }
+    }
+    v.tam = novo_tamanho;
+    // puxar aqui as duas funcoes de organizacao
+}
