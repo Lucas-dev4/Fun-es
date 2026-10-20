@@ -1,9 +1,9 @@
 #ifndef B_H
 #define B_H
+
 #define bool int
 #define true 1
 #define false 0
-
 
 typedef struct 
 {
@@ -14,7 +14,7 @@ typedef struct
         int almas;
         int vida;
         int hmun;
-    } status; 
+    } itens; 
     bool ativo;
 } NPC;
 
@@ -36,16 +36,20 @@ void ordenar_int(IndiceInt v[], int tam, int aux, int orig);
 
 void ordenar_char(IndiceStr v[], int tam, char aux[], int orig);
 
+int bb_i(IndiceInt v_int[], int inicio, int fim, int chave);
+
+int bb_c(IndiceStr v_char[], int inicio, int fim, const char chave[]);
+
 void inserir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int cap);
 
-void buscar();
+void buscar(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam);
 
-void alterar();
+void alterar(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam);
 
-void excluir();
+void excluir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam); 
 
-void lixeira();
+void limpa(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam);
 
-void lista();
+void lista(NPC v[], IndiceStr v_char[], IndiceInt v_int[], int tam);
 
 #endif
