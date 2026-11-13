@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "b.h"
 
 int main()
@@ -11,7 +12,8 @@ int main()
     while (a != 7)
     {
         menu();
-        if(scanf("%d", &a) != EOF);
+        if (scanf("%d", &a) != 1) break;
+        system("clear");
         switch (a)
         {
             case 1:
@@ -38,6 +40,7 @@ int main()
             default:
                 printf("Opcao Invalida!\n");
         }
+        if (feof(stdin)) break;
     }
     return 0;
 }
