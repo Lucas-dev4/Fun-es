@@ -1,10 +1,6 @@
 #ifndef B_H
 #define B_H
 
-#define bool int
-#define true 1
-#define false 0
-
 typedef struct 
 {
     int area;
