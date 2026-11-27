@@ -54,7 +54,6 @@ int bb_i(IndiceInt v_int[], int inicio, int fim, int chave)
     if (v_int[meio].area > chave)
         return bb_i(v_int, inicio, meio - 1, chave);
 
-    /* achou: verifica se existe ocorrência anterior */
     int anterior = bb_i(v_int, inicio, meio - 1, chave);
     return (anterior != -1) ? anterior : meio;
 }
@@ -71,7 +70,6 @@ int bb_c(IndiceStr v_char[], int inicio, int fim, const char chave[])
     if (cmp > 0)
         return bb_c(v_char, inicio, meio - 1, chave);
 
-    /* achou: verifica se existe ocorrência anterior */
     int anterior = bb_c(v_char, inicio, meio - 1, chave);
     return (anterior != -1) ? anterior : meio;
 }
