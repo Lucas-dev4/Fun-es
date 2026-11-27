@@ -74,9 +74,6 @@ int bb_c(IndiceStr v_char[], int inicio, int fim, const char chave[])
     return (anterior != -1) ? anterior : meio;
 }
 
-    if (esquerda <= fim && strcmp(v_char[esquerda].nome, chave) == 0) return esquerda;
-    return -1;
-}
 
 void buscar(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
 {
