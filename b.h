@@ -1,6 +1,5 @@
 #ifndef B_H
 #define B_H
-#include <stdbool.h>
 
 typedef struct 
 {
