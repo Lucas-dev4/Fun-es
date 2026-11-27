@@ -4,7 +4,6 @@
 
 int main()
 {
-    setbuf(stdout, NULL);
     char a = 0;
     int cap = 60, tam = 0;
     NPC v[60];
