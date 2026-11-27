@@ -45,43 +45,36 @@ void ordenar_char(IndiceStr v_char[], int tam, char aux[], int orig)
 
 int bb_i(IndiceInt v_int[], int inicio, int fim, int chave)
 {
-    int esquerda = inicio;
-    int direita = fim + 1;
+    if (inicio > fim) return -1;
 
-    while (esquerda < direita)
-    {
-        int meio = esquerda + (direita - esquerda) / 2;
-        if (v_int[meio].area < chave)
-        {
-            esquerda = meio + 1;
-        }
-        else
-        {
-            direita = meio;
-        }
-    }
+    int meio = inicio + (fim - inicio) / 2;
 
-    if (esquerda <= fim && v_int[esquerda].area == chave) return esquerda;
-    return -1;
+    if (v_int[meio].area < chave)
+        return bb_i(v_int, meio + 1, fim, chave);
+    if (v_int[meio].area > chave)
+        return bb_i(v_int, inicio, meio - 1, chave);
+
+    /* achou: verifica se existe ocorrência anterior */
+    int anterior = bb_i(v_int, inicio, meio - 1, chave);
+    return (anterior != -1) ? anterior : meio;
 }
 
 int bb_c(IndiceStr v_char[], int inicio, int fim, const char chave[])
 {
-    int esquerda = inicio;
-    int direita = fim + 1;
+    if (inicio > fim) return -1;
 
-    while (esquerda < direita)
-    {
-        int meio = esquerda + (direita - esquerda) / 2;
-        if (strcmp(v_char[meio].nome, chave) < 0)
-        {
-            esquerda = meio + 1;
-        }
-        else
-        {
-            direita = meio;
-        }
-    }
+    int meio = inicio + (fim - inicio) / 2;
+    int cmp = strcmp(v_char[meio].nome, chave);
+
+    if (cmp < 0)
+        return bb_c(v_char, meio + 1, fim, chave);
+    if (cmp > 0)
+        return bb_c(v_char, inicio, meio - 1, chave);
+
+    /* achou: verifica se existe ocorrência anterior */
+    int anterior = bb_c(v_char, inicio, meio - 1, chave);
+    return (anterior != -1) ? anterior : meio;
+}
 
     if (esquerda <= fim && strcmp(v_char[esquerda].nome, chave) == 0) return esquerda;
     return -1;
