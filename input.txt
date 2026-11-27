@@ -1,43 +1,37 @@
-1
++
+7
 Kirk
 1
 1000
 500
-1
 1
 Kirk
 3
 1000
 500
 1
-1
 Kirk
 4
 1000
 500
-1
 1
 Maneater Mildred
 2
 1200
 800
 1
-1
 Paladin Leeroy
 5
 1500
 1000
 2
-1
 Xanthous King Jeremiah
 6
 1300
 1000
 2
-1
 Marvelous Chester
 7
 1400
 1200
-2
 2
