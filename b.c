@@ -218,6 +218,29 @@ void inserir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int cap)
     }
 }
 
+static int achar_ativo(NPC v[], IndiceStr v_char[], int tam, const char nome[])
+{
+    int i = bb_c(v_char, 0, tam - 1, nome);
+    int qtd = 0, achado = -1;
+
+    for (int j = i; j != -1 && j < tam && strcmp(v_char[j].nome, nome) == 0; j++)
+    {
+        int idx = v_char[j].end;
+        if (v[idx].ativo) { qtd++; achado = idx; }
+    }
+    if (qtd <= 1) return achado;
+
+    int area;
+    printf("Ha %d NPCs ativos com esse nome. Digite a area: ", qtd);
+    scanf("%d", &area);
+    for (int j = i; j < tam && strcmp(v_char[j].nome, nome) == 0; j++)
+    {
+        int idx = v_char[j].end;
+        if (v[idx].ativo && v[idx].area == area) return idx;
+    }
+    return -1;
+}
+
 void alterar(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
 {
     if (tam == 0)
@@ -229,10 +252,9 @@ void alterar(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
     printf("\nDigite o nome do NPC que deseja alterar: ");
     scanf(" %29[^\n]", chave_c);
 
-    int i = bb_c(v_char, 0, tam - 1, chave_c);
-    if (i != -1) i = v_char[i].end;
-    if (i != -1 && v[i].ativo)
-    {
+    int i = achar_ativo(v, v_char, tam, chave_c);
+    if (i != -1)  
+	{
         printf("\n========================================\n");
         printf("       ALTERANDO DADOS DE: %s\n", v[i].nome);
         printf("========================================\n");
@@ -272,10 +294,9 @@ void excluir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
     printf("\nDigite o nome do NPC que deseja excluir (mover para a lixeira): ");
     scanf(" %29[^\n]", chave_c);
 
-    int i = bb_c(v_char, 0, tam - 1, chave_c);
-    if (i != -1) i = v_char[i].end;
-    if (i != -1 && v[i].ativo)
-    {
+    int i = achar_ativo(v, v_char, tam, chave_c);
+    if (i != -1)    
+	{
         v[i].ativo = false;
         printf("\nNPC '%s' enviado para a lixeira.\n", v[i].nome);
     }
@@ -376,4 +397,32 @@ void limpa(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam)
         ordenar_char(v_char, i, v[i].nome, i);
     }
     printf("\nLixeira esvaziada e indices totalmente reconstruidos.\n");
+}
+
+void inserir_lote(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int cap)
+{
+    int n, inseridos = 0, descartados = 0;
+    NPC t;
+
+    printf("Quantidade: ");
+    if (scanf("%d", &n) != 1 || n <= 0) return;
+
+    for (int k = 0; k < n; k++)
+    {
+        if (scanf(" %29[^\n]", t.nome) != 1) break;
+        scanf("%d %d %d %d", &t.area, &t.itens.vida, &t.itens.almas, &t.itens.hmun);
+
+        if (*tam >= cap) { descartados++; continue; }
+
+        t.ativo = true;
+        int i = *tam;
+        v[i] = t;
+        ordenar_int(v_int, *tam, t.area, i);
+        ordenar_char(v_char, *tam, t.nome, i);
+        (*tam)++;
+        inseridos++;
+    }
+
+    printf("\n%d NPC(s) inserido(s).\n", inseridos);
+    if (descartados) printf("%d descartado(s): capacidade cheia.\n", descartados);
 }

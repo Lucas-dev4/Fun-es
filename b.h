@@ -1,5 +1,6 @@
 #ifndef B_H
 #define B_H
+#include <stdbool.h>
 
 typedef struct 
 {
@@ -47,5 +48,7 @@ void excluir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam);
 void limpa(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam);
 
 void lista(NPC v[], IndiceStr v_char[], IndiceInt v_int[], int tam);
+
+void inserir_lote(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int cap);
 
 #endif
