@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "b.h"
 
@@ -19,28 +20,42 @@ void menu()
     fflush(stdout);
 }
 
+static int comparar_indice_int(const void *a, const void *b)
+{
+    const IndiceInt *ia = a;
+    const IndiceInt *ib = b;
+
+    if (ia->area < ib->area) return -1;
+    if (ia->area > ib->area) return 1;
+    if (ia->end < ib->end) return -1;
+    if (ia->end > ib->end) return 1;
+    return 0;
+}
+
+static int comparar_indice_char(const void *a, const void *b)
+{
+    const IndiceStr *ia = a;
+    const IndiceStr *ib = b;
+    int resultado = strcmp(ia->nome, ib->nome);
+
+    if (resultado != 0) return resultado;
+    if (ia->end < ib->end) return -1;
+    if (ia->end > ib->end) return 1;
+    return 0;
+}
+
 void ordenar_int(IndiceInt v_int[], int tam, int aux, int orig)
 {
-    int j = tam - 1;
-    while (j >= 0 && v_int[j].area > aux)
-    {
-        v_int[j + 1] = v_int[j];
-        j = j - 1;
-    }
-    v_int[j + 1].area = aux;
-    v_int[j + 1].end = orig;
+    v_int[tam].area = aux;
+    v_int[tam].end = orig;
+    qsort(v_int, (size_t)tam + 1, sizeof(v_int[0]), comparar_indice_int);
 }
 
 void ordenar_char(IndiceStr v_char[], int tam, char aux[], int orig)
 {
-    int j = tam - 1;
-    while (j >= 0 && strcmp(v_char[j].nome, aux) > 0)
-    {
-        v_char[j + 1] = v_char[j];
-        j = j - 1;
-    }
-    strcpy(v_char[j + 1].nome, aux);
-    v_char[j + 1].end = orig;
+    strcpy(v_char[tam].nome, aux);
+    v_char[tam].end = orig;
+    qsort(v_char, (size_t)tam + 1, sizeof(v_char[0]), comparar_indice_char);
 }
 
 int bb_i(IndiceInt v_int[], int inicio, int fim, int chave)
@@ -168,7 +183,7 @@ void inserir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int cap)
         if (*tam >= cap)
         {
             printf("Erro: capacidade maxima do vetor atingida.\n");
-            return;    
+            return;
         }
         int i = *tam;
         printf("\n========================================\n");
@@ -185,11 +200,11 @@ void inserir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int cap)
         scanf("%d", &v[i].itens.almas);
         printf("Humanidades  : ");
         scanf("%d", &v[i].itens.hmun);
-        
+
         v[i].ativo = true;
-        
+
         ordenar_int(v_int, *tam, v[i].area, i);
-        ordenar_char(v_char, *tam, v[i].nome, i);        
+        ordenar_char(v_char, *tam, v[i].nome, i);
         (*tam)++;
 
         printf("\nNPC '%s' cadastrado com sucesso.\n", v[i].nome);
@@ -241,8 +256,8 @@ void alterar(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
     scanf(" %29[^\n]", chave_c);
 
     int i = achar_ativo(v, v_char, tam, chave_c);
-    if (i != -1)  
-	{
+    if (i != -1)
+    {
         printf("\n========================================\n");
         printf("       ALTERANDO DADOS DE: %s\n", v[i].nome);
         printf("========================================\n");
@@ -283,8 +298,8 @@ void excluir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
     scanf(" %29[^\n]", chave_c);
 
     int i = achar_ativo(v, v_char, tam, chave_c);
-    if (i != -1)    
-	{
+    if (i != -1)
+    {
         v[i].ativo = false;
         printf("\nNPC '%s' enviado para a lixeira.\n", v[i].nome);
     }
@@ -323,9 +338,7 @@ void lista(NPC v[], IndiceStr v_char[], IndiceInt v_int[], int tam)
                     int idx = v_char[i].end;
                     if (v[idx].ativo)
                     {
-                        printf("%-25s | %-10d\n",
-                        v[idx].nome,
-                        v[idx].area);
+                        printf("%-25s | %-10d\n", v[idx].nome, v[idx].area);
                     }
                 }
                 break;
@@ -378,7 +391,7 @@ void limpa(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam)
             novo++;
         }
     }
-    *tam = novo; 
+    *tam = novo;
     for (int i = 0; i < *tam; i++)
     {
         ordenar_int(v_int, i, v[i].area, i);
