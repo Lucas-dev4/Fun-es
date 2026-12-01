@@ -50,7 +50,6 @@ void reconstruir_indices(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam
     {
         v_int[i].area = v[i].area;
         v_int[i].end = i;
-
         strcpy(v_char[i].nome, v[i].nome);
         v_char[i].end = i;
     }
@@ -230,8 +229,7 @@ void inserir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int cap)
             {
                 printf("Opcao invalida. Digite 1 ou 2.\n");
             }
-        }
-        while (a != 1 && a != 2);
+        } while (a != 1 && a != 2);
     }
 }
 
@@ -330,13 +328,19 @@ void lista(NPC v[], IndiceStr v_char[], IndiceInt v_int[], int tam)
     }
 
     int a = 1;
-    while (a != 4)
+    while (a != 5)
     {
-        printf("\n[1] Lista por nome\n[2] Lista por area\n[3] Lixeira\n[4] Voltar ao menu principal\nOpcao: ");
+        printf("\n[1] Lista por nome\n");
+        printf("[2] Lista por area\n");
+        printf("[3] Lixeira\n");
+        printf("[4] Vetor original\n");
+        printf("[5] Voltar ao menu principal\nOpcao: ");
+
         if (scanf("%d", &a) != 1)
         {
             return;
         }
+
         switch (a)
         {
             case 1:
@@ -345,6 +349,7 @@ void lista(NPC v[], IndiceStr v_char[], IndiceInt v_int[], int tam)
                 printf("========================================\n");
                 printf("%-25s | %-10s\n", "NOME", "AREA");
                 printf("----------------------------------------\n");
+
                 for (int i = 0; i < tam; i++)
                 {
                     int idx = v_char[i].end;
@@ -354,12 +359,14 @@ void lista(NPC v[], IndiceStr v_char[], IndiceInt v_int[], int tam)
                     }
                 }
                 break;
+
             case 2:
                 printf("\n========================================\n");
                 printf("             LISTAGEM POR AREA\n");
                 printf("========================================\n");
                 printf("%-25s | %-10s\n", "NOME", "AREA");
                 printf("----------------------------------------\n");
+
                 for (int i = 0; i < tam; i++)
                 {
                     int idx = v_int[i].end;
@@ -369,12 +376,14 @@ void lista(NPC v[], IndiceStr v_char[], IndiceInt v_int[], int tam)
                     }
                 }
                 break;
+
             case 3:
                 printf("\n========================================\n");
                 printf("                  LIXEIRA\n");
                 printf("========================================\n");
                 printf("%-25s | %-10s\n", "NOME", "AREA");
                 printf("----------------------------------------\n");
+
                 for (int i = 0; i < tam; i++)
                 {
                     if (!v[i].ativo)
@@ -383,8 +392,26 @@ void lista(NPC v[], IndiceStr v_char[], IndiceInt v_int[], int tam)
                     }
                 }
                 break;
+
             case 4:
+                printf("\n========================================\n");
+                printf("              VETOR ORIGINAL\n");
+                printf("========================================\n");
+                printf("%-25s | %-10s | %-6s\n", "NOME", "AREA", "ATIVO");
+                printf("----------------------------------------------\n");
+
+                for (int i = 0; i < tam; i++)
+                {
+                    printf("%-25s | %-10d | %-6s\n",
+                           v[i].nome,
+                           v[i].area,
+                           v[i].ativo ? "Sim" : "Nao");
+                }
                 break;
+
+            case 5:
+                break;
+
             default:
                 printf("Opcao invalida!\n");
                 break;
