@@ -20,7 +20,7 @@ void menu()
     fflush(stdout);
 }
 
-static int comparar_indice_int(const void *a, const void *b)
+int comparar_indice_int(const void *a, const void *b)
 {
     const IndiceInt *ia = a;
     const IndiceInt *ib = b;
@@ -32,16 +32,31 @@ static int comparar_indice_int(const void *a, const void *b)
     return 0;
 }
 
-static int comparar_indice_char(const void *a, const void *b)
+int comparar_indice_char(const void *a, const void *b)
 {
     const IndiceStr *ia = a;
     const IndiceStr *ib = b;
-    int resultado = strcmp(ia->nome, ib->nome);
 
+    int resultado = strcmp(ia->nome, ib->nome);
     if (resultado != 0) return resultado;
     if (ia->end < ib->end) return -1;
     if (ia->end > ib->end) return 1;
     return 0;
+}
+
+void reconstruir_indices(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
+{
+    for (int i = 0; i < tam; i++)
+    {
+        v_int[i].area = v[i].area;
+        v_int[i].end = i;
+
+        strcpy(v_char[i].nome, v[i].nome);
+        v_char[i].end = i;
+    }
+
+    qsort(v_int, (size_t)tam, sizeof(v_int[0]), comparar_indice_int);
+    qsort(v_char, (size_t)tam, sizeof(v_char[0]), comparar_indice_char);
 }
 
 void ordenar_int(IndiceInt v_int[], int tam, int aux, int orig)
@@ -88,7 +103,6 @@ int bb_c(IndiceStr v_char[], int inicio, int fim, const char chave[])
     int anterior = bb_c(v_char, inicio, meio - 1, chave);
     return (anterior != -1) ? anterior : meio;
 }
-
 
 void buscar(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
 {
@@ -221,12 +235,14 @@ void inserir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int cap)
     }
 }
 
-static int achar_ativo(NPC v[], IndiceStr v_char[], int tam, const char nome[])
+int achar_ativo(NPC v[], IndiceStr v_char[], int tam, const char nome[])
 {
     int i = bb_c(v_char, 0, tam - 1, nome);
+    if (i == -1) return -1;
+
     int qtd = 0, achado = -1;
 
-    for (int j = i; j != -1 && j < tam && strcmp(v_char[j].nome, nome) == 0; j++)
+    for (int j = i; j < tam && strcmp(v_char[j].nome, nome) == 0; j++)
     {
         int idx = v_char[j].end;
         if (v[idx].ativo) { qtd++; achado = idx; }
@@ -272,11 +288,7 @@ void alterar(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
         printf("Novas humanidades: ");
         scanf("%d", &v[i].itens.hmun);
 
-        for (int j = 0; j < tam; j++)
-        {
-            ordenar_int(v_int, j, v[j].area, j);
-            ordenar_char(v_char, j, v[j].nome, j);
-        }
+        reconstruir_indices(v, v_int, v_char, tam);
 
         printf("\nDados do NPC alterados com sucesso.\n");
     }
@@ -383,20 +395,19 @@ void lista(NPC v[], IndiceStr v_char[], IndiceInt v_int[], int tam)
 void limpa(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam)
 {
     int novo = 0;
+
     for (int i = 0; i < *tam; i++)
     {
-        if (v[i].ativo == true)
+        if (v[i].ativo)
         {
             v[novo] = v[i];
             novo++;
         }
     }
+
     *tam = novo;
-    for (int i = 0; i < *tam; i++)
-    {
-        ordenar_int(v_int, i, v[i].area, i);
-        ordenar_char(v_char, i, v[i].nome, i);
-    }
+    reconstruir_indices(v, v_int, v_char, novo);
+
     printf("\nLixeira esvaziada e indices totalmente reconstruidos.\n");
 }
 
