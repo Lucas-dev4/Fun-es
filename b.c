@@ -25,11 +25,8 @@ int comparar_indice_int(const void *a, const void *b)
     const IndiceInt *ia = a;
     const IndiceInt *ib = b;
 
-    if (ia->area < ib->area) return -1;
-    if (ia->area > ib->area) return 1;
-    if (ia->end < ib->end) return -1;
-    if (ia->end > ib->end) return 1;
-    return 0;
+    if (ia->area != ib->area) return (ia->area > ib->area) - (ia->area < ib->area);
+    return (ia->end > ib->end) - (ia->end < ib->end);
 }
 
 int comparar_indice_char(const void *a, const void *b)
@@ -39,9 +36,7 @@ int comparar_indice_char(const void *a, const void *b)
 
     int resultado = strcmp(ia->nome, ib->nome);
     if (resultado != 0) return resultado;
-    if (ia->end < ib->end) return -1;
-    if (ia->end > ib->end) return 1;
-    return 0;
+    return (ia->end > ib->end) - (ia->end < ib->end);
 }
 
 void reconstruir_indices(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
