@@ -53,18 +53,41 @@ void reconstruir_indices(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam
     qsort(v_char, (size_t)tam, sizeof(v_char[0]), comparar_indice_char);
 }
 
+/* Insere o novo índice na posição ordenada, deslocando os seguintes. */
 void ordenar_int(IndiceInt v_int[], int tam, int aux, int orig)
 {
-    v_int[tam].area = aux;
-    v_int[tam].end = orig;
-    qsort(v_int, (size_t)tam + 1, sizeof(v_int[0]), comparar_indice_int);
+    int i = tam;
+
+    while (i > 0 &&
+           (v_int[i - 1].area > aux ||
+            (v_int[i - 1].area == aux && v_int[i - 1].end > orig)))
+    {
+        v_int[i] = v_int[i - 1];
+        i--;
+    }
+
+    v_int[i].area = aux;
+    v_int[i].end = orig;
 }
 
+/* Insere o novo índice por nome, deslocando os seguintes. */
 void ordenar_char(IndiceStr v_char[], int tam, char aux[], int orig)
 {
-    strcpy(v_char[tam].nome, aux);
-    v_char[tam].end = orig;
-    qsort(v_char, (size_t)tam + 1, sizeof(v_char[0]), comparar_indice_char);
+    int i = tam;
+
+    while (i > 0)
+    {
+        int cmp = strcmp(v_char[i - 1].nome, aux);
+
+        if (cmp < 0 || (cmp == 0 && v_char[i - 1].end < orig))
+            break;
+
+        v_char[i] = v_char[i - 1];
+        i--;
+    }
+
+    strcpy(v_char[i].nome, aux);
+    v_char[i].end = orig;
 }
 
 int bb_i(IndiceInt v_int[], int inicio, int fim, int chave)
