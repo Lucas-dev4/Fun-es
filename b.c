@@ -53,7 +53,6 @@ void reconstruir_indices(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam
     qsort(v_char, (size_t)tam, sizeof(v_char[0]), comparar_indice_char);
 }
 
-/* Insere o novo índice na posição ordenada, deslocando os seguintes. */
 void ordenar_int(IndiceInt v_int[], int tam, int aux, int orig)
 {
     int i = tam;
@@ -70,7 +69,6 @@ void ordenar_int(IndiceInt v_int[], int tam, int aux, int orig)
     v_int[i].end = orig;
 }
 
-/* Insere o novo índice por nome, deslocando os seguintes. */
 void ordenar_char(IndiceStr v_char[], int tam, char aux[], int orig)
 {
     int i = tam;
