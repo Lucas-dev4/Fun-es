@@ -4,7 +4,7 @@
 
 int main()
 {
-	int a = 0;
+	char a = 0;
 	int cap = 60, tam = 0;
 	NPC v[60];
 	IndiceInt v_int[60];
@@ -13,12 +13,12 @@ int main()
 	while(a != '7')
 	{
 		menu();
-
-		if(scanf("%d", &a) != 1)
+		
+		if(scanf(" %c", &a) != 1)
 		{
-			while(getchar() != '\n');
 			a = 0;
 		}
+		while(getchar() != '\n' && !feof(stdin));
 
 		system("clear");
 		
