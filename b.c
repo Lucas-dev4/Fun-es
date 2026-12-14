@@ -470,7 +470,6 @@ void inserir_lote(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int 
 
 	printf("Quantidade: ");
 
-	while(getchar() != '\n' && !feof(stdin));
 	
 	if(scanf("%d", &n) != 1 || n <= 0)
 	{
