@@ -74,7 +74,7 @@ void ordenar_char(IndiceStr v_char[], int tam, char aux[], int orig)
 
 	while(j >= 0 && strcmp(v_char[j].nome, aux) > 0)
 	{
-		v_int[j + 1] = v_int[j];
+		v_char[j + 1] = v_char[j];
 		j--;
 	}
 
@@ -129,7 +129,13 @@ void buscar(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
 	while(a != 3)
 	{
 		printf("\nBuscar por:\n[1] Nome\n[2] Area\n[3] Voltar\nOpcao: ");
-		scanf("%d", &a);
+
+		if(scanf("%d", &a) != 1)
+		{
+			while(getchar() != '\n');
+			a = 0;
+		}
+
 		switch(a)
 		{
 			case 1:
@@ -234,11 +240,18 @@ void inserir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int cap)
 		do
 		{
 			printf("\nDeseja continuar?\n[1] Sim\n[2] Nao\nOpcao: ");
-			scanf("%d", &a);
+
+			if(scanf("%d", &a) != 1)
+			{
+				while(getchar() != '\n');
+				a = 0;
+			}
+
 			if(a != 1 && a != 2)
 			{
 				printf("Opcao invalida. Digite 1 ou 2.\n");
 			}
+
 		} while(a != 1 && a != 2);
 	}
 }
@@ -348,7 +361,8 @@ void lista(NPC v[], IndiceStr v_char[], IndiceInt v_int[], int tam)
 
 		if(scanf("%d", &a) != 1)
 		{
-			return;
+			while(getchar() != '\n');
+			a = 0;
 		}
 
 		switch(a)
