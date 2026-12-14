@@ -72,14 +72,14 @@ void ordenar_char(IndiceStr v_char[], int tam, char aux[], int orig)
 
 	int j = tam - 1;
 
-	while(j >= 0 && strcmp(v_int[j].nome, aux) > 0)
+	while(j >= 0 && strcmp(v_char[j].nome, aux) > 0)
 	{
 		v_int[j + 1] = v_int[j];
 		j--;
 	}
 
-	strcpy(v_int[j + 1].nome, aux);
-	v_int[j + 1].end = orig;
+	strcpy(v_char[j + 1].nome, aux);
+	v_char[j + 1].end = orig;
 }
 
 int bb_i(IndiceInt v_int[], int inicio, int fim, int chave)
