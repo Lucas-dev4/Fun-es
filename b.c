@@ -468,12 +468,34 @@ void inserir_lote(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int 
 	NPC t;
 
 	printf("Quantidade: ");
-	scanf("%d", &n);
 
+	if(scanf("%d", &n) != 1 || n <= 0)
+	{
+		while(getchar() != '\n' && !feof(stdin));
+		printf("Quantidade invalida.\n");
+		return;
+	}
+
+	while(getchar() != '\n' && !feof(stdin));f (scanf("%d", &n) != 1 || n <= 0)
+	{
+		while(getchar() != '\n' && !feof(stdin));
+		printf("Quantidade invalida.\n");
+		return;
+	}
+	while(getchar() != '\n' && !feof(stdin));
 	for(int k = 0; k < n; k++)
 	{
-		scanf(" %29[^\n]", t.nome);
-		scanf("%d %d %d %d", &t.area, &t.itens.vida, &t.itens.almas, &t.itens.hmun);
+		if(scanf(" %29[^\n]", t.nome) != 1) break;
+		while(getchar() != '\n' && !feof(stdin));
+
+		if(scanf("%d %d %d %d", &t.area, &t.itens.vida, &t.itens.almas, &t.itens.hmun) != 4)
+		{
+			while(getchar() != '\n' && !feof(stdin));
+			printf("Erro na leitura dos atributos do item %d. Abortando lote.\n", k + 1);
+			break;
+		}
+
+		while(getchar() != '\n' && !feof(stdin));
 
 		if(*tam >= cap)
 		{
