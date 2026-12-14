@@ -319,13 +319,14 @@ void alterar(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
 	}
 }
 
-void excluir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam)
+void excluir(NPC v[], IndiceStr v_char[], int tam)
 {
 	if(tam == 0)
 	{
 		printf("\nNenhum NPC cadastrado.\n");
 		return;
 	}
+
 	char chave_c[30];
 	printf("\nDigite o nome do NPC que deseja excluir (mover para a lixeira): ");
 	scanf(" %29[^\n]", chave_c);
@@ -469,6 +470,8 @@ void inserir_lote(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int 
 
 	printf("Quantidade: ");
 
+	while(getchar() != '\n' && !feof(stdin));
+	
 	if(scanf("%d", &n) != 1 || n <= 0)
 	{
 		while(getchar() != '\n' && !feof(stdin));
@@ -476,13 +479,8 @@ void inserir_lote(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam, int 
 		return;
 	}
 
-	while(getchar() != '\n' && !feof(stdin));f (scanf("%d", &n) != 1 || n <= 0)
-	{
-		while(getchar() != '\n' && !feof(stdin));
-		printf("Quantidade invalida.\n");
-		return;
-	}
 	while(getchar() != '\n' && !feof(stdin));
+	
 	for(int k = 0; k < n; k++)
 	{
 		if(scanf(" %29[^\n]", t.nome) != 1) break;
