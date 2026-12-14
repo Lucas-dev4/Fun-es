@@ -10,31 +10,29 @@ int main()
 	IndiceInt v_int[60];
 	IndiceStr v_char[60];
 
-	while(a != '7')
-	{
-		menu();
-		
-		if(scanf(" %c", &a) != 1)
-		{
-			a = 0;
-		}
-		while(getchar() != '\n' && !feof(stdin));
+	menu();
 
-		system("clear");
-		
-		switch(a)
-		{
-			case '1': inserir(v, v_int, v_char, &tam, cap); break;
-			case '2': buscar(v, v_int, v_char, tam); break;
-			case '3': alterar(v, v_int, v_char, tam); break;
-			case '4': excluir(v, v_int, v_char, tam); break;
-			case '5': limpa(v, v_int, v_char, &tam); break;
-			case '6': lista(v, v_char, v_int, tam); break;
-			case '+': inserir_lote(v, v_int, v_char, &tam, cap); break;
-			case '7': printf("\nSaindo do programa...\n"); break;
-			default:  printf("Opcao Invalida!\n");
-		}
-		if(feof(stdin)) break;
+	if(scanf(" %c", &a) != 1)
+	{
+		a = 0;
 	}
+	while(getchar() != '\n' && !feof(stdin));
+
+	system("clear");
+
+	switch(a)
+	{
+		case '1': inserir(v, v_int, v_char, &tam, cap); break;
+		case '2': buscar(v, v_int, v_char, tam); break;
+		case '3': alterar(v, v_int, v_char, tam); break;
+		case '4': excluir(v, v_char, tam); break;
+		case '5': limpa(v, v_int, v_char, &tam); break;
+		case '6': lista(v, v_char, v_int, tam); break;
+		case '+': inserir_lote(v, v_int, v_char, &tam, cap); break;
+		case '7': printf("\nSaindo do programa...\n"); break;
+		default:  printf("Opcao Invalida!\n");
+	}
+	if(feof(stdin)) break;
+
 	return 0;
 }
