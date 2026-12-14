@@ -42,7 +42,7 @@ void buscar(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam);
 
 void alterar(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam);
 
-void excluir(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int tam); 
+void excluir(NPC v[], IndiceStr v_char[], int tam); 
 
 void limpa(NPC v[], IndiceInt v_int[], IndiceStr v_char[], int* tam);
 
